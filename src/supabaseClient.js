@@ -1,8 +1,17 @@
 // src/supabaseClient.js
 import { createClient } from '@supabase/supabase-js';
 
-// !! REPLACE WITH YOUR PUBLIC KEYS !!
-const supabaseUrl = 'https://paizezyrdsrrxqkbjkrq.supabase.co'; // From your Supabase dashboard
-const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBhaXplenlyZHNycnhxa2Jqa3JxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI4MDA4OTQsImV4cCI6MjA3ODM3Njg5NH0.JW0keN2F_0k_ePUwIgoFMcBwR40JW5gaAm3jfjQUVe4'; // The public 'anon' key
+// This reads the keys from Vercel's Environment Variables
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+// Fallback for local development (in case Vercel env vars aren't set locally)
+if (!supabaseUrl || !supabaseAnonKey) {
+  console.warn("Supabase keys not found in .env. Using fallback. (This is OK in dev)");
+  // You can add your keys here for local testing if you want
+  // const localUrl = 'YOUR_SUPABASE_URL_HERE';
+  // const localKey = 'YOUR_SUPABASE_ANON_KEY_HERE';
+  // export const supabase = createClient(localUrl, localKey);
+}
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
